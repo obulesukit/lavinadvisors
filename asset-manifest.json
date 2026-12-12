@@ -1,19 +1,19 @@
 {
   "files": {
     "main.css": "/lavinadvisors/static/css/main.99311183.css",
-    "main.js": "/lavinadvisors/static/js/main.a9c770f7.js",
-    "static/js/840.e7cb44f5.chunk.js": "/lavinadvisors/static/js/840.e7cb44f5.chunk.js",
-    "static/js/891.64dfca69.chunk.js": "/lavinadvisors/static/js/891.64dfca69.chunk.js",
-    "static/js/453.a5863dcf.chunk.js": "/lavinadvisors/static/js/453.a5863dcf.chunk.js",
+    "main.js": "/lavinadvisors/static/js/main.522e2ed1.js",
+    "static/js/840.f27328ad.chunk.js": "/lavinadvisors/static/js/840.f27328ad.chunk.js",
+    "static/js/891.fdc39a6f.chunk.js": "/lavinadvisors/static/js/891.fdc39a6f.chunk.js",
+    "static/js/453.f32dc911.chunk.js": "/lavinadvisors/static/js/453.f32dc911.chunk.js",
     "index.html": "/lavinadvisors/index.html",
     "main.99311183.css.map": "/lavinadvisors/static/css/main.99311183.css.map",
-    "main.a9c770f7.js.map": "/lavinadvisors/static/js/main.a9c770f7.js.map",
-    "840.e7cb44f5.chunk.js.map": "/lavinadvisors/static/js/840.e7cb44f5.chunk.js.map",
-    "891.64dfca69.chunk.js.map": "/lavinadvisors/static/js/891.64dfca69.chunk.js.map",
-    "453.a5863dcf.chunk.js.map": "/lavinadvisors/static/js/453.a5863dcf.chunk.js.map"
+    "main.522e2ed1.js.map": "/lavinadvisors/static/js/main.522e2ed1.js.map",
+    "840.f27328ad.chunk.js.map": "/lavinadvisors/static/js/840.f27328ad.chunk.js.map",
+    "891.fdc39a6f.chunk.js.map": "/lavinadvisors/static/js/891.fdc39a6f.chunk.js.map",
+    "453.f32dc911.chunk.js.map": "/lavinadvisors/static/js/453.f32dc911.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.99311183.css",
-    "static/js/main.a9c770f7.js"
+    "static/js/main.522e2ed1.js"
   ]
 }
