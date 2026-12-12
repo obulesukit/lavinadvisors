@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import HeroSlider from './Components/HeroSlider';
 import Header from './Components/Header';
 import AboutUs from './Components/AboutUs';
@@ -62,87 +62,85 @@ import JobOrientedAccountingCourses from './Components/JobOrientedAccountingCour
 const App = () => {
   return (
     <div className="app-container position-relative">
-      <BrowserRouter basename={process.env.PUBLIC_URL}>
-        <Header />
+      <Header />
 
-        <Routes>
-          <Route path="/" element={<HeroSlider />} />
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/accounting-outsourcing" element={<AccountingOutsourcing />} />
-          <Route path="/accounts-receivable-outsourcing" element={<AccountsReceivableOutsourcing />} />
-          <Route path="/accounts-payable-outsourcing" element={<AccountsPayableOutsourcing />} />
-          <Route path="/bookkeeping-outsourcing" element={<BookkeepingOutsourcing />} />
-          <Route path="/migrating-accounting-system" element={<AccountingSystemMigration />} />
-          <Route path="/mis-reports-financial-reports" element={<MISAndFinancialReporting />} />
-          <Route path="/budgeting-and-forecasting-financial-reports" element={<BudgetingAndForecasting />} />
-          <Route path="/projections-financial-reports" element={<FinancialProjections />} />
-          <Route path="/internal-and-external-auditing" element={<InternalAndExternalAuditing />} />
-          <Route path="/bank-reconciliation-auditing" element={<BankReconciliationAuditing />} />
-          <Route path="/intercompany-reconciliation-auditing" element={<IntercompanyReconciliationAuditing />} />
-          <Route path="/inventory-audit" element={<InventoryAudit />} />
+      <Routes>
+        <Route path="/" element={<HeroSlider />} />
+        <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/accounting-outsourcing" element={<AccountingOutsourcing />} />
+        <Route path="/accounts-receivable-outsourcing" element={<AccountsReceivableOutsourcing />} />
+        <Route path="/accounts-payable-outsourcing" element={<AccountsPayableOutsourcing />} />
+        <Route path="/bookkeeping-outsourcing" element={<BookkeepingOutsourcing />} />
+        <Route path="/migrating-accounting-system" element={<AccountingSystemMigration />} />
+        <Route path="/mis-reports-financial-reports" element={<MISAndFinancialReporting />} />
+        <Route path="/budgeting-and-forecasting-financial-reports" element={<BudgetingAndForecasting />} />
+        <Route path="/projections-financial-reports" element={<FinancialProjections />} />
+        <Route path="/internal-and-external-auditing" element={<InternalAndExternalAuditing />} />
+        <Route path="/bank-reconciliation-auditing" element={<BankReconciliationAuditing />} />
+        <Route path="/intercompany-reconciliation-auditing" element={<IntercompanyReconciliationAuditing />} />
+        <Route path="/inventory-audit" element={<InventoryAudit />} />
 
-          {/* HR Management */}
-          <Route path="/payroll-management" element={<PayrollAndHRManagement />} />
-          <Route path="/manpower-management" element={<ManpowerManagement />} />
+        {/* HR Management */}
+        <Route path="/payroll-management" element={<PayrollAndHRManagement />} />
+        <Route path="/manpower-management" element={<ManpowerManagement />} />
 
-          {/* Software Expertise */}
-          <Route path="/sap-accounting" element={<SAPAccountingExpertise />} />
-          <Route path="/ginesys-accounting" element={<GinesysAccountingExpertise />} />
-          <Route path="/tally-accounting" element={<TallyAccountingExpertise />} />
-          <Route path="/quickbook-accounting" element={<QuickBooksAccountingExpertise />} />
-          <Route path="/odoo-accounting" element={<OdooAccountingExpertise />} />
-          <Route path="/opticon-accounting" element={<OpticonAccountingExpertise />} />
-          <Route path="/focus-accounting" element={<FocusAccountingExpertise />} />
-          <Route path="/fusil-accounting" element={<FusilAccountingExpertise />} />
+        {/* Software Expertise */}
+        <Route path="/sap-accounting" element={<SAPAccountingExpertise />} />
+        <Route path="/ginesys-accounting" element={<GinesysAccountingExpertise />} />
+        <Route path="/tally-accounting" element={<TallyAccountingExpertise />} />
+        <Route path="/quickbook-accounting" element={<QuickBooksAccountingExpertise />} />
+        <Route path="/odoo-accounting" element={<OdooAccountingExpertise />} />
+        <Route path="/opticon-accounting" element={<OpticonAccountingExpertise />} />
+        <Route path="/focus-accounting" element={<FocusAccountingExpertise />} />
+        <Route path="/fusil-accounting" element={<FusilAccountingExpertise />} />
 
-          {/* Clientele */}
-          <Route path="/constructions-and-real-estate" element={<ConstructionRealEstateAccounting />} />
-          <Route path="/healthcare" element={<HealthcareFinancialManagement />} />
-          <Route path="/manufacturing" element={<ManufacturingClientele />} />
-          <Route path="/retail" element={<RetailClientele />} />
-          <Route path="/textiles-and-garments-pharmaceuticals" element={<TextilesAndGarmentsClientele />} />
-          <Route path="/skincare" element={<SkincareClientele />} />
+        {/* Clientele */}
+        <Route path="/constructions-and-real-estate" element={<ConstructionRealEstateAccounting />} />
+        <Route path="/healthcare" element={<HealthcareFinancialManagement />} />
+        <Route path="/manufacturing" element={<ManufacturingClientele />} />
+        <Route path="/retail" element={<RetailClientele />} />
+        <Route path="/textiles-and-garments-pharmaceuticals" element={<TextilesAndGarmentsClientele />} />
+        <Route path="/skincare" element={<SkincareClientele />} />
 
-          {/* Careers & ContactUs */}
-          <Route path="/careers" element={<Careers />} />
-          <Route path="/contact-us" element={<ContactUs />} />
+        {/* Careers & ContactUs */}
+        <Route path="/careers" element={<Careers />} />
+        <Route path="/contact-us" element={<ContactUs />} />
 
-          {/* Digital Network */}
-          <Route path="/web-design-and-development" element={<WebDesignAndDevelopment />} />
-          <Route path="/social-media-marketing" element={<SocialMediaMarketing />} />
-          <Route path="/search-engine-optimization" element={<SearchEngineOptimization />} />
-          <Route path="/social-media-management" element={<SocialMediaManagement />} />
-          <Route path="/google-and-meta-ads" element={<GoogleAndMetaAds />} />
-          <Route path="/automations" element={<BusinessAutomations />} />
-          <Route path="/content-marketing" element={<ContentMarketing />} />
-          <Route path="/email-marketing" element={<EmailMarketing />} />
-          <Route path="/influencer-marketing" element={<InfluencerMarketing />} />
+        {/* Digital Network */}
+        <Route path="/web-design-and-development" element={<WebDesignAndDevelopment />} />
+        <Route path="/social-media-marketing" element={<SocialMediaMarketing />} />
+        <Route path="/search-engine-optimization" element={<SearchEngineOptimization />} />
+        <Route path="/social-media-management" element={<SocialMediaManagement />} />
+        <Route path="/google-and-meta-ads" element={<GoogleAndMetaAds />} />
+        <Route path="/automations" element={<BusinessAutomations />} />
+        <Route path="/content-marketing" element={<ContentMarketing />} />
+        <Route path="/email-marketing" element={<EmailMarketing />} />
+        <Route path="/influencer-marketing" element={<InfluencerMarketing />} />
 
-          {/* Academy */}
-          <Route path="/accounts-training" element={<AccountsTraining />} />
-          <Route path="/practical-accounting-training" element={<PracticalAccountingTraining />} />
-          <Route path="/gst-training" element={<GstTraining />} />
-          <Route path="/tally-training" element={<TallyTraining />} />
-          <Route path="/advanced-excel-training" element={<AdvancedExcelTraining />} />
-          <Route path="/sap-training" element={<SapTraining />} />
-          <Route path="/genisys-accounts-training" element={<GenisysAccountsTraining />} />
-          <Route path="/odoo-accounts-training" element={<OdooAccountsTraining />} />
-          <Route path="/opticon-accounts-training" element={<OpticonAccountsTraining />} />
-          <Route path="/quickbooks-accounts-training" element={<QuickBooksAccountsTraining />} />
-          <Route path="/focus-accounts-training" element={<FocusAccountsTraining />} />
-          <Route path="/fusil-accounts-training" element={<FusilAccountsTraining />} />
+        {/* Academy */}
+        <Route path="/accounts-training" element={<AccountsTraining />} />
+        <Route path="/practical-accounting-training" element={<PracticalAccountingTraining />} />
+        <Route path="/gst-training" element={<GstTraining />} />
+        <Route path="/tally-training" element={<TallyTraining />} />
+        <Route path="/advanced-excel-training" element={<AdvancedExcelTraining />} />
+        <Route path="/sap-training" element={<SapTraining />} />
+        <Route path="/genisys-accounts-training" element={<GenisysAccountsTraining />} />
+        <Route path="/odoo-accounts-training" element={<OdooAccountsTraining />} />
+        <Route path="/opticon-accounts-training" element={<OpticonAccountsTraining />} />
+        <Route path="/quickbooks-accounts-training" element={<QuickBooksAccountsTraining />} />
+        <Route path="/focus-accounts-training" element={<FocusAccountsTraining />} />
+        <Route path="/fusil-accounts-training" element={<FusilAccountsTraining />} />
 
-          {/* Accounting Career Guidance */}
-          <Route path="/finance-professional-development" element={<FinanceProfessionalDevelopment />} />
-          <Route path="/corporate-accounting-training" element={<CorporateAccountingTraining />} />
-          <Route path="/job-oriented-accounting-courses" element={<JobOrientedAccountingCourses />} />
+        {/* Accounting Career Guidance */}
+        <Route path="/finance-professional-development" element={<FinanceProfessionalDevelopment />} />
+        <Route path="/corporate-accounting-training" element={<CorporateAccountingTraining />} />
+        <Route path="/job-oriented-accounting-courses" element={<JobOrientedAccountingCourses />} />
 
-          {/* Fallback route for unmatched paths */}
-          <Route path="*" element={<HeroSlider />} />
-        </Routes>
+        {/* Fallback route */}
+        <Route path="*" element={<HeroSlider />} />
+      </Routes>
 
-        <Footer />
-      </BrowserRouter>
+      <Footer />
     </div>
   );
 };
