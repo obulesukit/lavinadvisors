@@ -1,5 +1,6 @@
 import React from 'react';
-import { Navbar, Nav, NavDropdown, Container, Button } from 'react-bootstrap';
+import { Link, useLocation } from 'react-router-dom';
+import { Navbar, Nav, NavDropdown, Container } from 'react-bootstrap';
 import ThemeToggle from "./ThemeToggle";
 
 const ACCOUNTING_ROUTES = [
@@ -64,7 +65,8 @@ const DIGITAL_NETWORK_ROUTES = [
 ];
 
 const Header = () => {
-  const currentPath = window.location.pathname;
+  const location = useLocation();
+  const currentPath = location.pathname;
 
   const isActive = (path) => currentPath === path;
   const isAccountingActive = ACCOUNTING_ROUTES.includes(currentPath);
@@ -76,11 +78,11 @@ const Header = () => {
       <Navbar expand="xl" variant="dark">
         <Container>
           {/* Brand / Logo */}
-          <Navbar.Brand href="/" className="me-0">
+          <Navbar.Brand as={Link} to="/" className="me-0">
             <img
               className="navbar-brand-item"
               alt="logo"
-              src="/images/logo.png"
+              src={`${process.env.PUBLIC_URL}/images/logo.png`}
               width={240}
             />
           </Navbar.Brand>
@@ -91,11 +93,11 @@ const Header = () => {
 
           <Navbar.Collapse id="navbarCollapse">
             <Nav className="mx-auto">
-              <Nav.Link href="/" className={isActive("/") ? "active-nav-link" : ""}>
+              <Nav.Link as={Link} to="/" className={isActive("/") ? "active-nav-link" : ""}>
                 Home
               </Nav.Link>
 
-              <Nav.Link href="/about-us" className={isActive("/about-us") ? "active-nav-link" : ""}>
+              <Nav.Link as={Link} to="/about-us" className={isActive("/about-us") ? "active-nav-link" : ""}>
                 About us
               </Nav.Link>
 
@@ -113,54 +115,52 @@ const Header = () => {
                     {/* Column 1 */}
                     <div className="col-md-6 col-xl-4 g-0">
                       <h6 className="dropdown-header custom-dropdown-header">Accounting</h6>
-                      <NavDropdown.Item href="/accounting-outsourcing" className={isActive("/accounting-outsourcing") ? "active-nav-link" : ""}>Accounting Outsourcing</NavDropdown.Item>
-                      <NavDropdown.Item href="/accounts-receivable-outsourcing" className={isActive("/accounts-receivable-outsourcing") ? "active-nav-link" : ""}>Accounts Receivable Outsourcing</NavDropdown.Item>
-                      <NavDropdown.Item href="/accounts-payable-outsourcing" className={isActive("/accounts-payable-outsourcing") ? "active-nav-link" : ""}>Accounts Payable Outsourcing</NavDropdown.Item>
-                      <NavDropdown.Item href="/bookkeeping-outsourcing" className={isActive("/bookkeeping-outsourcing") ? "active-nav-link" : ""}>Bookkeeping Outsourcing</NavDropdown.Item>
-                      <NavDropdown.Item href="/migrating-accounting-system" className={isActive("/migrating-accounting-system") ? "active-nav-link" : ""}>Migrating Accounting System</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/accounting-outsourcing" className={isActive("/accounting-outsourcing") ? "active-nav-link" : ""}>Accounting Outsourcing</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/accounts-receivable-outsourcing" className={isActive("/accounts-receivable-outsourcing") ? "active-nav-link" : ""}>Accounts Receivable Outsourcing</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/accounts-payable-outsourcing" className={isActive("/accounts-payable-outsourcing") ? "active-nav-link" : ""}>Accounts Payable Outsourcing</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/bookkeeping-outsourcing" className={isActive("/bookkeeping-outsourcing") ? "active-nav-link" : ""}>Bookkeeping Outsourcing</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/migrating-accounting-system" className={isActive("/migrating-accounting-system") ? "active-nav-link" : ""}>Migrating Accounting System</NavDropdown.Item>
                       <br />
                       <h6 className="dropdown-header custom-dropdown-header">Financial Reports</h6>
-                      <NavDropdown.Item href="/mis-reports-financial-reports" className={isActive("/mis-reports-financial-reports") ? "active-nav-link" : ""}>MIS Reports</NavDropdown.Item>
-                      <NavDropdown.Item href="/budgeting-and-forecasting-financial-reports" className={isActive("/budgeting-and-forecasting-financial-reports") ? "active-nav-link" : ""}>Budgeting and Forecasting</NavDropdown.Item>
-                      <NavDropdown.Item href="/projections-financial-reports" className={isActive("/projections-financial-reports") ? "active-nav-link" : ""}>Projections</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/mis-reports-financial-reports" className={isActive("/mis-reports-financial-reports") ? "active-nav-link" : ""}>MIS Reports</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/budgeting-and-forecasting-financial-reports" className={isActive("/budgeting-and-forecasting-financial-reports") ? "active-nav-link" : ""}>Budgeting and Forecasting</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/projections-financial-reports" className={isActive("/projections-financial-reports") ? "active-nav-link" : ""}>Projections</NavDropdown.Item>
                       <br />
                       <h6 className="dropdown-header custom-dropdown-header">HR Management</h6>
-                      <NavDropdown.Item href="/payroll-management" className={isActive("/payroll-management") ? "active-nav-link" : ""}>Payroll Management</NavDropdown.Item>
-                      <NavDropdown.Item href="/manpower-management" className={isActive("/manpower-management") ? "active-nav-link" : ""}>Manpower Management</NavDropdown.Item>
-
+                      <NavDropdown.Item as={Link} to="/payroll-management" className={isActive("/payroll-management") ? "active-nav-link" : ""}>Payroll Management</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/manpower-management" className={isActive("/manpower-management") ? "active-nav-link" : ""}>Manpower Management</NavDropdown.Item>
                     </div>
 
                     {/* Column 2 */}
                     <div className="col-md-6 col-xl-4">
                       <h6 className="dropdown-header custom-dropdown-header">Auditing</h6>
-                      <NavDropdown.Item href="/internal-and-external-auditing" className={isActive("/internal-and-external-auditing") ? "active-nav-link" : ""}>Internal and External Auditing</NavDropdown.Item>
-                      <NavDropdown.Item href="/bank-reconciliation-auditing" className={isActive("/bank-reconciliation-auditing") ? "active-nav-link" : ""}>Bank Reconciliation</NavDropdown.Item>
-                      <NavDropdown.Item href="/intercompany-reconciliation-auditing" className={isActive("/intercompany-reconciliation-auditing") ? "active-nav-link" : ""}>Intercompany Reconciliation</NavDropdown.Item>
-                      <NavDropdown.Item href="/inventory-audit" className={isActive("/inventory-audit") ? "active-nav-link" : ""}> Inventory & Stock Audit </NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/internal-and-external-auditing" className={isActive("/internal-and-external-auditing") ? "active-nav-link" : ""}>Internal and External Auditing</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/bank-reconciliation-auditing" className={isActive("/bank-reconciliation-auditing") ? "active-nav-link" : ""}>Bank Reconciliation</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/intercompany-reconciliation-auditing" className={isActive("/intercompany-reconciliation-auditing") ? "active-nav-link" : ""}>Intercompany Reconciliation</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/inventory-audit" className={isActive("/inventory-audit") ? "active-nav-link" : ""}>Inventory & Stock Audit</NavDropdown.Item>
                       <br />
 
                       <h6 className="dropdown-header custom-dropdown-header">Clientele</h6>
-                      <NavDropdown.Item href="/constructions-and-real-estate" className={isActive("/constructions-and-real-estate") ? "active-nav-link" : ""}>Constructions and Real Estate</NavDropdown.Item>
-                      <NavDropdown.Item href="/healthcare" className={isActive("/healthcare") ? "active-nav-link" : ""}>Healthcare</NavDropdown.Item>
-                      <NavDropdown.Item href="/manufacturing" className={isActive("/manufacturing") ? "active-nav-link" : ""}>Manufacturing</NavDropdown.Item>
-                      <NavDropdown.Item href="/retail" className={isActive("/retail") ? "active-nav-link" : ""}>Retail</NavDropdown.Item>
-                      <NavDropdown.Item href="/textiles-and-garments-pharmaceuticals" className={isActive("/textiles-and-garments-pharmaceuticals") ? "active-nav-link" : ""}>Textiles and garments pharmaceuticals</NavDropdown.Item>
-                      <NavDropdown.Item href="/skincare" className={isActive("/skincare") ? "active-nav-link" : ""}>Skincare</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/constructions-and-real-estate" className={isActive("/constructions-and-real-estate") ? "active-nav-link" : ""}>Constructions and Real Estate</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/healthcare" className={isActive("/healthcare") ? "active-nav-link" : ""}>Healthcare</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/manufacturing" className={isActive("/manufacturing") ? "active-nav-link" : ""}>Manufacturing</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/retail" className={isActive("/retail") ? "active-nav-link" : ""}>Retail</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/textiles-and-garments-pharmaceuticals" className={isActive("/textiles-and-garments-pharmaceuticals") ? "active-nav-link" : ""}>Textiles and garments pharmaceuticals</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/skincare" className={isActive("/skincare") ? "active-nav-link" : ""}>Skincare</NavDropdown.Item>
                     </div>
 
                     {/* Column 3 */}
                     <div className="col-md-6 col-xl-4">
                       <h6 className="dropdown-header custom-dropdown-header">Software Expertise</h6>
-                      <NavDropdown.Item href="/sap-accounting" className={isActive("/sap-accounting") ? "active-nav-link" : ""}>SAP Accounting</NavDropdown.Item>
-                      <NavDropdown.Item href="/ginesys-accounting" className={isActive("/ginesys-accounting") ? "active-nav-link" : ""}>Ginesys Accounting</NavDropdown.Item>
-                      <NavDropdown.Item href="/tally-accounting" className={isActive("/tally-accounting") ? "active-nav-link" : ""}>Tally Accounting</NavDropdown.Item>
-                      <NavDropdown.Item href="/quickbook-accounting" className={isActive("/quickbook-accounting") ? "active-nav-link" : ""}>QuickBooks Accounting</NavDropdown.Item>
-                      <NavDropdown.Item href="/odoo-accounting" className={isActive("/odoo-accounting") ? "active-nav-link" : ""}>Odoo  Accounting</NavDropdown.Item>
-                      <NavDropdown.Item href="/opticon-accounting" className={isActive("/opticon-accounting") ? "active-nav-link" : ""}>Opticon Accounting</NavDropdown.Item>
-                      <NavDropdown.Item href="/focus-accounting" className={isActive("/focus-accounting") ? "active-nav-link" : ""}>Focus Accounting</NavDropdown.Item>
-                      <NavDropdown.Item href="/fusil-accounting" className={isActive("/fusil-accounting") ? "active-nav-link" : ""}>Fusil Accounting</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/sap-accounting" className={isActive("/sap-accounting") ? "active-nav-link" : ""}>SAP Accounting</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/ginesys-accounting" className={isActive("/ginesys-accounting") ? "active-nav-link" : ""}>Ginesys Accounting</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/tally-accounting" className={isActive("/tally-accounting") ? "active-nav-link" : ""}>Tally Accounting</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/quickbook-accounting" className={isActive("/quickbook-accounting") ? "active-nav-link" : ""}>QuickBooks Accounting</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/odoo-accounting" className={isActive("/odoo-accounting") ? "active-nav-link" : ""}>Odoo Accounting</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/opticon-accounting" className={isActive("/opticon-accounting") ? "active-nav-link" : ""}>Opticon Accounting</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/focus-accounting" className={isActive("/focus-accounting") ? "active-nav-link" : ""}>Focus Accounting</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/fusil-accounting" className={isActive("/fusil-accounting") ? "active-nav-link" : ""}>Fusil Accounting</NavDropdown.Item>
                       <br />
-
                     </div>
                   </div>
                 </div>
@@ -179,25 +179,25 @@ const Header = () => {
                   <div className="row">
                     <div className="col-md-6">
                       <h6 className="dropdown-header custom-dropdown-header">Training & Placements</h6>
-                      <NavDropdown.Item href="/accounts-training" className={isActive("/accounts-training") ? "active-nav-link" : ""}>Accounts Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/practical-accounting-training" className={isActive("/practical-accounting-training") ? "active-nav-link" : ""}>Practical Accounting Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/gst-training" className={isActive("/gst-training") ? "active-nav-link" : ""}>GST Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/tally-training" className={isActive("/tally-training") ? "active-nav-link" : ""}>Tally Accounts Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/advanced-excel-training" className={isActive("/advanced-excel-training") ? "active-nav-link" : ""}>Advanced Excel Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/sap-training" className={isActive("/sap-training") ? "active-nav-link" : ""}>SAP Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/genisys-accounts-training" className={isActive("/genisys-accounts-training") ? "active-nav-link" : ""}>Genisys Accounts Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/odoo-accounts-training" className={isActive("/odoo-accounts-training") ? "active-nav-link" : ""}>Odoo Accounts Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/opticon-accounts-training" className={isActive("/opticon-accounts-training") ? "active-nav-link" : ""}>Opticon Accounts Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/quickbooks-accounts-training" className={isActive("/quickbooks-accounts-training") ? "active-nav-link" : ""}>QuickBooks Accounts Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/focus-accounts-training" className={isActive("/focus-accounts-training") ? "active-nav-link" : ""}>Focus Accounts Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/fusil-accounts-training" className={isActive("/fusil-accounts-training") ? "active-nav-link" : ""}>Fusil Accounts Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/accounts-training" className={isActive("/accounts-training") ? "active-nav-link" : ""}>Accounts Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/practical-accounting-training" className={isActive("/practical-accounting-training") ? "active-nav-link" : ""}>Practical Accounting Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/gst-training" className={isActive("/gst-training") ? "active-nav-link" : ""}>GST Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/tally-training" className={isActive("/tally-training") ? "active-nav-link" : ""}>Tally Accounts Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/advanced-excel-training" className={isActive("/advanced-excel-training") ? "active-nav-link" : ""}>Advanced Excel Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/sap-training" className={isActive("/sap-training") ? "active-nav-link" : ""}>SAP Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/genisys-accounts-training" className={isActive("/genisys-accounts-training") ? "active-nav-link" : ""}>Genisys Accounts Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/odoo-accounts-training" className={isActive("/odoo-accounts-training") ? "active-nav-link" : ""}>Odoo Accounts Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/opticon-accounts-training" className={isActive("/opticon-accounts-training") ? "active-nav-link" : ""}>Opticon Accounts Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/quickbooks-accounts-training" className={isActive("/quickbooks-accounts-training") ? "active-nav-link" : ""}>QuickBooks Accounts Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/focus-accounts-training" className={isActive("/focus-accounts-training") ? "active-nav-link" : ""}>Focus Accounts Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/fusil-accounts-training" className={isActive("/fusil-accounts-training") ? "active-nav-link" : ""}>Fusil Accounts Training</NavDropdown.Item>
                     </div>
 
                     <div className="col-md-6">
                       <h6 className="dropdown-header custom-dropdown-header">Accounting Career Guidance</h6>
-                      <NavDropdown.Item href="/finance-professional-development" className={isActive("/finance-professional-development") ? "active-nav-link" : ""}>Finance Professional Development</NavDropdown.Item>
-                      <NavDropdown.Item href="/corporate-accounting-training" className={isActive("/corporate-accounting-training") ? "active-nav-link" : ""}>Corporate Accounting Training</NavDropdown.Item>
-                      <NavDropdown.Item href="/job-oriented-accounting-courses" className={isActive("/job-oriented-accounting-courses") ? "active-nav-link" : ""}>Job Oriented Accounting Courses</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/finance-professional-development" className={isActive("/finance-professional-development") ? "active-nav-link" : ""}>Finance Professional Development</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/corporate-accounting-training" className={isActive("/corporate-accounting-training") ? "active-nav-link" : ""}>Corporate Accounting Training</NavDropdown.Item>
+                      <NavDropdown.Item as={Link} to="/job-oriented-accounting-courses" className={isActive("/job-oriented-accounting-courses") ? "active-nav-link" : ""}>Job Oriented Accounting Courses</NavDropdown.Item>
                     </div>
                   </div>
                 </div>
@@ -207,27 +207,27 @@ const Header = () => {
               <NavDropdown
                 title={
                   <span className={isDigitalActive ? "active-nav-link" : "text-black"}>
-                     It Solutions
+                    It Solutions
                   </span>
                 }
                 id="digitalNetworkDropdown"
               >
-                <NavDropdown.Item href="/web-design-and-development" className={isActive("/web-design-and-development") ? "active-nav-link" : ""}>Web Design and Development</NavDropdown.Item>
-                <NavDropdown.Item href="/social-media-marketing" className={isActive("/social-media-marketing") ? "active-nav-link" : ""}>Social Media Marketing (SMM)</NavDropdown.Item>
-                <NavDropdown.Item href="/search-engine-optimization" className={isActive("/search-engine-optimization") ? "active-nav-link" : ""}>Search Engine Optimization (SEO)</NavDropdown.Item>
-                <NavDropdown.Item href="/social-media-management" className={isActive("/social-media-management") ? "active-nav-link" : ""}>Social Media Management (SMM)</NavDropdown.Item>
-                <NavDropdown.Item href="/google-and-meta-ads" className={isActive("/google-and-meta-ads") ? "active-nav-link" : ""}>Google and Meta ads</NavDropdown.Item>
-                <NavDropdown.Item href="/automations" className={isActive("/automations") ? "active-nav-link" : ""}>Automations</NavDropdown.Item>
-                <NavDropdown.Item href="/content-marketing" className={isActive("/content-marketing") ? "active-nav-link" : ""}>Content Marketing</NavDropdown.Item>
-                <NavDropdown.Item href="/email-marketing" className={isActive("/email-marketing") ? "active-nav-link" : ""}>Email Marketing</NavDropdown.Item>
-                <NavDropdown.Item href="/influencer-marketing" className={isActive("/influencer-marketing") ? "active-nav-link" : ""}>Influencer Marketing</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/web-design-and-development" className={isActive("/web-design-and-development") ? "active-nav-link" : ""}>Web Design and Development</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/social-media-marketing" className={isActive("/social-media-marketing") ? "active-nav-link" : ""}>Social Media Marketing (SMM)</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/search-engine-optimization" className={isActive("/search-engine-optimization") ? "active-nav-link" : ""}>Search Engine Optimization (SEO)</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/social-media-management" className={isActive("/social-media-management") ? "active-nav-link" : ""}>Social Media Management (SMM)</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/google-and-meta-ads" className={isActive("/google-and-meta-ads") ? "active-nav-link" : ""}>Google and Meta ads</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/automations" className={isActive("/automations") ? "active-nav-link" : ""}>Automations</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/content-marketing" className={isActive("/content-marketing") ? "active-nav-link" : ""}>Content Marketing</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/email-marketing" className={isActive("/email-marketing") ? "active-nav-link" : ""}>Email Marketing</NavDropdown.Item>
+                <NavDropdown.Item as={Link} to="/influencer-marketing" className={isActive("/influencer-marketing") ? "active-nav-link" : ""}>Influencer Marketing</NavDropdown.Item>
               </NavDropdown>
 
-              <Nav.Link href="/careers" className={isActive("/careers") ? "active-nav-link" : ""}>
+              <Nav.Link as={Link} to="/careers" className={isActive("/careers") ? "active-nav-link" : ""}>
                 Careers
-              </Nav.Link> 
+              </Nav.Link>
 
-              <Nav.Link href="/contact-us" className={isActive("/contact-us") ? "active-nav-link" : ""}>
+              <Nav.Link as={Link} to="/contact-us" className={isActive("/contact-us") ? "active-nav-link" : ""}>
                 Contact Us
               </Nav.Link>
             </Nav>
